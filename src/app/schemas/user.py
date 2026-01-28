@@ -1,13 +1,18 @@
 from datetime import datetime
-from typing import Optional, List
+from typing import List
 
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import BaseModel, Field, field_validator
 
 
 class Loan(BaseModel):
-    amount: int = Field(ge=0)
-    loan_date: datetime.date
-    is_closed: bool
+    """Схема для информации о займе"""
+
+    amount: int = Field(ge=0, description="Сумма займа", examples=[1000, 20000])
+    loan_date: datetime.date = Field(
+        description="Дата займа",
+        examples=["15.10.2025"],
+    )
+    is_closed: bool = Field(description="Флаг закрытия займа", example=[True, False])
 
     @field_validator("loan_date", mode="before")
     def parse_loan_date(cls, v):
@@ -20,9 +25,18 @@ class Loan(BaseModel):
 
 
 class User(BaseModel):
-    birth_date: datetime.date
-    phone_number: str
-    loans_history: List[Loan]
+    """Схема для информации о заёмщике"""
+
+    birth_date: datetime.date = Field(
+        description="Дата рождения",
+        examples=["15.10.2025"],
+    )
+    phone_number: str = Field(
+        description="Номер телефона",
+        example=["+79133787214", "89037689975"],
+        pattern=r"^\+?\d{7,15}$",
+    )
+    loans_history: List[Loan] = Field(default=[], description="История займов")
 
     @field_validator("birth_date", mode="before")
     def parse_birth_date(cls, v):
