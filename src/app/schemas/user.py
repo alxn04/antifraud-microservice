@@ -13,10 +13,14 @@ class User(BaseModel):
     )
     phone_number: str = Field(
         description="Номер телефона",
-        example=["+79133787214", "89037689975"],
+        examples=["+79133787214", "89037689975"],
         pattern=r"^\+?\d{7,15}$",
     )
-    loans_history: List[Loan] = Field(default=[], description="История займов")
+    loans_history: List[Loan] = Field(
+        default=[],
+        description="История займов",
+        example=[{"amount": 10000, "loan_date": "15.10.2025", "is_closed": "True"}],
+    )
 
     @field_validator("birth_date", mode="before")
     def parse_birth_date(cls, v):
