@@ -1,6 +1,14 @@
-app_name: "service-template"
-version: "1.0.0"
+# Конфигурация приложения
+# Все значения можно переопределить через переменные окружения
+
+# Основные настройки
+app_name: "Antifraud Service API"
+app_version: "1.0.0"
+debug: true
+
+# Логирование: DEBUG, INFO, WARNING, ERROR, CRITICAL
+log_level: "INFO"
+
+# Сервер
 host: "0.0.0.0"
 port: 8080
-environment: "local"
-debug: true

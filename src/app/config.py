@@ -8,11 +8,11 @@ class Settings(BaseSettings):
     """Конфигурация сервиса."""
 
     app_name: str
-    version: str
+    app_version: str
     host: str
     port: int
-    environment: str
     debug: bool
+    log_level: str
 
     @classmethod
     def from_yaml(cls) -> "Settings":
