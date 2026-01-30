@@ -19,7 +19,7 @@ class User(BaseModel):
     loans_history: List[Loan] = Field(
         default=[],
         description="История займов",
-        example=[{"amount": 10000, "loan_date": "15.10.2025", "is_closed": "True"}],
+        examples=[{"amount": 10000, "loan_date": "15.10.2025", "is_closed": "True"}],
     )
 
     @field_validator("birth_date", mode="before")

@@ -10,7 +10,7 @@ class Loan(BaseModel):
         description="Дата займа",
         examples=["15.10.2025"],
     )
-    is_closed: bool = Field(description="Флаг закрытия займа", example=[True, False])
+    is_closed: bool = Field(description="Флаг закрытия займа", examples=[True, False])
 
     @field_validator("loan_date", mode="before")
     def parse_loan_date(cls, v):
