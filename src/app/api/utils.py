@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import datetime, date
 from app.schemas.loan import Loan
 
 
@@ -13,6 +13,8 @@ def is_clear_loan_history(loans: list[Loan]) -> bool:
 
 
 def calculate_age(birth_date: date) -> int:
+    if not isinstance(birth_date, date):
+        birth_date = datetime.strptime(birth_date, "%d.%m.%Y")
     today = date.today()
     years = today.year - birth_date.year
     if (today.month, today.day) < (birth_date.month, birth_date.day):
