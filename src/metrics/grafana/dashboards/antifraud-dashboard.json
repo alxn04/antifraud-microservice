@@ -1,0 +1,99 @@
+{
+    "annotations": {
+        "list": []
+    },
+    "editable": true,
+    "gnetId": null,
+    "graphTooltip": 0,
+    "id": null,
+    "links": [],
+    "panels": [
+        {
+            "datasource": "Prometheus",
+            "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 0
+            },
+            "id": 1,
+            "options": {},
+            "targets": [
+                {
+                    "expr": "sum by (path, status) (increase(http_requests_total[5m]))",
+                    "interval": "",
+                    "legendFormat": "{{path}} {{status}} increase(5m)",
+                    "refId": "A"
+                }
+            ],
+            "title": "Requests — increase (5m)",
+            "type": "timeseries"
+        },
+        {
+            "datasource": "Prometheus",
+            "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 8
+            },
+            "id": 2,
+            "options": {},
+            "targets": [
+                {
+                    "expr": "histogram_quantile(0.95, sum by (le, path, status) (rate(http_request_duration_seconds_bucket[5m])))",
+                    "interval": "",
+                    "legendFormat": "p95 {{path}} {{status}}",
+                    "refId": "A"
+                }
+            ],
+            "title": "Request latency p95 (5m)",
+            "type": "timeseries"
+        },
+        {
+            "datasource": "Prometheus",
+            "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 6,
+                "w": 24,
+                "x": 0,
+                "y": 16
+            },
+            "id": 3,
+            "options": {},
+            "targets": [
+                {
+                    "expr": "sum by (path) (increase(http_requests_total{status=\"422\"}[5m]))",
+                    "interval": "",
+                    "legendFormat": "{{path}}",
+                    "refId": "A"
+                }
+            ],
+            "title": "HTTP 422 errors (5m)",
+            "type": "timeseries"
+        }
+    ],
+    "schemasVersion": 27,
+    "style": "dark",
+    "tags": [
+        "antifraud"
+    ],
+    "templating": {
+        "list": []
+    },
+    "timezone": "browser",
+    "title": "Antifraud Service Metrics",
+    "uid": "antifraud-metrics",
+    "version": 1
+}
