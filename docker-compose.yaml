@@ -1,0 +1,26 @@
+services:
+  app:
+    build:
+      context: .
+    command: uv run src/run.py
+    depends_on:
+      - redis
+    ports:
+      - "8080:8080"
+
+  test:
+    build:
+      context: .
+    command: uv run python -m pytest -v
+    depends_on:
+      - redis
+
+  test-cov:
+    build:
+      context: .
+    command: uv run python -m pytest --cov=app --cov-report=term-missing
+    depends_on:
+      - redis
+  redis:
+    image: redis:7-alpine
+

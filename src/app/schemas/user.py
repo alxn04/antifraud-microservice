@@ -9,18 +9,30 @@ class User(BaseModel):
 
     birth_date: date = Field(
         description="Дата рождения",
-        examples=["15.10.2025"],
+        examples=["25.10.2025"],
     )
     phone_number: str = Field(
         description="Номер телефона",
-        examples=["+79133787214", "89037689975"],
+        examples=["+79133787215", "89037689975"],
         pattern=r"^\+?\d{7,15}$",
     )
     loans_history: List[Loan] = Field(
         default=[],
         description="История займов",
-        examples=[{"amount": 10000, "loan_date": "15.10.2025", "is_closed": "True"}],
     )
+    model_config = {
+        "json_schema_extra": {
+            "examples": [
+                {
+                    "birth_date": "15.10.2000",
+                    "phone_number": "+79133787214",
+                    "loans_history": [
+                        {"amount": 10000, "loan_date": "15.10.2025", "is_closed": True}
+                    ],
+                }
+            ]
+        }
+    }
 
     @field_validator("birth_date", mode="before")
     def parse_birth_date(cls, v):
