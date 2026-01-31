@@ -16,6 +16,7 @@ dependencies = [
     "redis>=7.1.0",
     "uvicorn>=0.40.0",
     "asgi-lifespan>=2.1.0",
+    "prometheus-client>=0.16.0",
 ]
 
 [tool.pytest.ini_options] 
